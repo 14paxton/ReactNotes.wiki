@@ -23,3 +23,4 @@
 
 ## Dynamic tooltip
 https://gist.github.com/14paxton/9c745874ec384add89c1908c73832594
+https://github.com/14paxton/ToolTipTextComponent
