@@ -20,3 +20,6 @@
 
 ## dynamic internationalized component
    [Internationalized text component](https://gist.github.com/14paxton/bd94c13e40f4faa41d65442d015b2a1f)
+
+## Dynamic tooltip
+https://gist.github.com/14paxton/9c745874ec384add89c1908c73832594
