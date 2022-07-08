@@ -28,7 +28,7 @@ useEffect(() => {
     }, []);
 ```
 
-### recursive component example
+## recursive component example
 ```javascript
 const RecursiveWrapper = props => {
     const wrappedChildren = React.Children.map(
