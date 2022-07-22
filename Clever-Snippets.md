@@ -59,3 +59,16 @@ const RecursiveWrapper = props => {
 }
 
 ```
+
+## dynamic component
+```javascript
+const WebApp = (props) => {
+  return (
+    <div>
+      {config.map((componentName) => componentMapping[componentName];
+        return <Component />;
+      })}
+    </div>
+  );
+};
+```
