@@ -1,3 +1,6 @@
+## set content security file if needed
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:;/>
+
 ## worker builder file
 ```javascript
 //worker-builder.js
