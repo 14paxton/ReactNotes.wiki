@@ -1,12 +1,12 @@
 ## Add event listener to check if table loads
-### add in component you are checking
+#### add in component you are checking
  ```javascript
 useEffect(() => {
         window.parent.postMessage({ action: 'tGrid-loaded' });
     }, []);
 ```
 
-### and in other componenet
+#### and in other componenet
 ```javascript
      useEffect(() => {
         window.addEventListener('message', handleMessage);
