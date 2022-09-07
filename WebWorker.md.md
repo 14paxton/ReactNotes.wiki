@@ -103,5 +103,5 @@ const [myWorker,] = useState(new Worker(worker_script));
         };
     }, []);
 ```
-#resources
+# resources
 https://javascript.plainenglish.io/web-worker-in-react-9b2efafe309c
