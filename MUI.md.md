@@ -1,4 +1,4 @@
-## Material UI styling
+# Material UI styling
 -   passing props to styles
 -   <https://blog.logrocket.com/8-awesome-features-of-styled-components/>
 
