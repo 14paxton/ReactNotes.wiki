@@ -1,7 +1,8 @@
-## set content security file if needed
+# Abstracted WebWorker
+### set content security file if needed
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:;/>
 
-## worker builder file
+### worker builder file
 ```javascript
 //worker-builder.js
 export default class WorkerBuilder extends Worker {
@@ -14,7 +15,7 @@ export default class WorkerBuilder extends Worker {
 }
 ```
 
-## handle worker messaging file
+### handle worker messaging file
 ```javascript
 //ppt.worker.js
 // eslint-disable-next-line import/no-anonymous-default-export
@@ -26,7 +27,7 @@ export default () => {
 };
 ```
 
-## using working in compoenent
+### using working in compoenent
 ```javascript
 //use relative path from document baseURL
 // can be set in jsconfig.js
@@ -61,3 +62,46 @@ export const MyWorkerComponent = ()=>{
 
 }
 ```
+# Self Contained WebWorker
+```javascript
+// worker.js
+// import api from "./testModule";
+// eslint-disable-next-line no-restricted-globals
+const workercode = () => {
+    // eslint-disable-next-line no-restricted-globals
+    self.onmessage = function(event) {
+        // self.importScripts("./testModule"); // eslint-disable-line no-restricted-globals
+        // eslint-disable-line no-restricted-globals
+        const {data} = event
+        if (data === "table-resize") {
+            // self.postMessage(api.message()); // eslint-disable-line no-restricted-globals
+            self.postMessage("rebuild-ppt")// eslint-disable-line no-restricted-globals
+        }
+    };
+};
+
+let code = workercode.toString();
+code = code.substring(code.indexOf("{") + 1, code.lastIndexOf("}"));
+
+const blob = new Blob([code], { type: "application/javascript" });
+const worker_script = URL.createObjectURL(blob);
+
+module.exports = worker_script;
+
+```
+### used in a context
+```javascript
+import worker_script from "containers/pptx/util/ppt.worker.js";
+
+const [myWorker,] = useState(new Worker(worker_script));
+
+    useEffect(() => {
+        return () => {
+            //make sure webworker is released when component unmounts
+            console.log("terminate worker")
+            if(myWorker) myWorker.terminate()
+        };
+    }, []);
+```
+#resources
+https://javascript.plainenglish.io/web-worker-in-react-9b2efafe309c
