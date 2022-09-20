@@ -1,5 +1,5 @@
 # Abstracted WebWorker
-### set content security file if needed
+### set content security policy if needed in index.html
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; worker-src 'self' blob:;/>
 
 ### worker builder file
