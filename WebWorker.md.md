@@ -119,4 +119,7 @@ export function TalentGridPPTXProvider({value, children}) {
 ...
 ```
 # resources
-https://javascript.plainenglish.io/web-worker-in-react-9b2efafe309c
+### react web workers walkthrough
+> https://javascript.plainenglish.io/web-worker-in-react-9b2efafe309c
+### web worker with sockec
+> https://www.freecodecamp.org/news/how-webworkers-work-in-javascript-with-example/
