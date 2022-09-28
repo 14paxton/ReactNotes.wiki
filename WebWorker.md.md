@@ -91,17 +91,32 @@ module.exports = worker_script;
 ```
 ### used in a context
 ```javascript
-import worker_script from "containers/pptx/util/ppt.worker.js";
+export function TalentGridPPTXProvider({value, children}) {
+    const {setLoadingExportData, isCached, setIsCached} = value
+    const myWorker = useMemo(function () {
+        return new Worker(worker_script)
+    }, []);
 
-const [myWorker,] = useState(new Worker(worker_script));
+    const handleMessage = (event) => {
+        if (event.data.hasOwnProperty("show_more")) {
+            if (!isCached) setLoadingExportData(true)
+
+            if (myWorker) myWorker.postMessage("table-resize")
+        }
+    }
 
     useEffect(() => {
+        window.addEventListener("message", handleMessage);
+
         return () => {
+            window.removeEventListener("message", handleMessage);
+
             //make sure webworker is released when component unmounts
             console.log("terminate worker")
-            if(myWorker) myWorker.terminate()
+            if (myWorker) myWorker.terminate()
         };
     }, []);
+...
 ```
 # resources
 https://javascript.plainenglish.io/web-worker-in-react-9b2efafe309c
