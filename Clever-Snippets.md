@@ -53,3 +53,55 @@ const WebApp = (props) => {
   );
 };
 ```
+
+# Force Load a JS script file
+```javascript
+import React, { useState, useEffect } from 'react';
+import './style.css';
+
+export default function App() {
+  const [user, setUser] = useState(false);
+  const [scriptLoadingState, setScriptLoadingState] = useState('IDLE');
+
+  useEffect(() => {
+    if (user) {
+      var script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://www.google-analytics.com/analytics.js';
+      script.onload = function () {
+        setScriptLoadingState('LOADED');
+      };
+      script.onerror = function () {
+        setScriptLoadingState('FAILED');
+      };
+      document.body.appendChild(script);
+    }
+  }, [user]);
+
+  return (
+    <div>
+      <button
+        onClick={() => setUser(true)}
+        style={{ width: '200px', height: '30px', fontSize: '16px' }}
+      >
+        Login
+      </button>
+      <h2>
+        Script Loading State:{' '}
+        <span
+          style={{
+            color:
+              scriptLoadingState === 'IDLE'
+                ? 'grey'
+                : scriptLoadingState === 'LOADED'
+                ? 'green'
+                : 'red',
+          }}
+        >
+          {scriptLoadingState}
+        </span>
+      </h2>
+    </div>
+  );
+}
+```
